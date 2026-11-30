@@ -1,4 +1,4 @@
-"""Paso de preparación del RAG: trocea los .md por encabezados, calcula los embeddings y guarda indice.json.
+"""Paso de preparación del RAG: trocea los .md por encabezados (la función trocear() la escribís vosotros en la práctica), calcula los embeddings y guarda indice.json.
 
 Uso (dentro de servidor-mcp/):
     uv run rag/indexar.py                       (indexa manual/: el de Cierzo Labs y vuestras secciones)
@@ -22,23 +22,14 @@ load_dotenv(RAIZ / ".env")
 
 
 def trocear(texto: str, archivo: str) -> list[dict]:
-    """Un trozo por encabezado (#, ##, ###…). La cita es archivo#encabezado."""
-    trozos, titulo, lineas = [], "inicio", []
+    """Divide un documento Markdown en chunks, uno por encabezado (#, ##, ###…).
 
-    def cerrar():
-        cuerpo = "\n".join(lineas).strip()
-        if cuerpo:
-            trozos.append({"cita": f"{archivo}#{titulo}", "texto": f"{titulo}\n{cuerpo}"})
-
-    for linea in texto.splitlines():
-        m = re.match(r"^#{1,6}\s+(.*)", linea)
-        if m:
-            cerrar()
-            titulo, lineas = m.group(1).strip(), []
-        else:
-            lineas.append(linea)
-    cerrar()
-    return trozos
+    texto: el contenido del .md. archivo: su ruta, para la cita (por ejemplo "manual/01-bienvenida.md").
+    Devuelve una lista de dicts {"cita": "archivo#encabezado", "texto": "encabezado\ncuerpo"}.
+    El texto de antes del primer encabezado va con el encabezado "inicio". Un encabezado sin cuerpo no da chunk.
+    """
+    # Pedídsela a Claude Code con este docstring y comprobad con: uv run rag/test_trocear.py
+    raise NotImplementedError("Falta trocear(): pedídsela a Claude y pasad uv run rag/test_trocear.py")
 
 
 def embeber(textos: list[str], tipo: str) -> list[list[float]]:

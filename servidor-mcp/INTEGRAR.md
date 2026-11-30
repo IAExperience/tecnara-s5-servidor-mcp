@@ -39,6 +39,7 @@ Una carpeta autocontenida (Python, con uv) con un servidor MCP de ejemplo (la ba
 8. **Resume** al equipo qué has hecho en tres líneas y recuérdale:
    - el Inspector se abre con `uv run mcp dev servidor.py` (dentro de `servidor-mcp/`);
    - la bandeja lee `ejemplo/mensajes.json` y escribe el tablero en `ejemplo/web/bandeja.html`; en la práctica 1 apuntarán a su repo con las variables de entorno `BANDEJA` y `BANDEJA_HTML`;
+   - `rag/indexar.py` tiene la función `trocear()` vacía a propósito: en la práctica 2 se la piden a Claude y la comprueban con `uv run rag/test_trocear.py`. Si se atascan, la solución está en `ejemplo/trocear_referencia.py`.
    - `rag/buscar.py` tiene la función `rrf()` vacía a propósito: en la práctica 2 se la piden a Claude y la comprueban con `uv run rag/test_rrf.py`.
 
 ## Si el repo usa algo distinto

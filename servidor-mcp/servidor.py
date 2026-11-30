@@ -8,7 +8,7 @@ Gestiona los mensajes que llegan por el formulario de contacto de la web de Cier
 Los mensajes están en ejemplo/mensajes.json y el tablero se genera en ejemplo/web/bandeja.html.
 Para apuntar a vuestro repo, usad las variables de entorno BANDEJA (el JSON) y BANDEJA_HTML (el tablero).
 
-Práctica 1: adaptarlo a vuestra startup (vuestros mensajes, vuestros colores, vuestra voz).
+Práctica 1: adaptarlo a vuestra startup (vuestros mensajes y una tool vuestra).
 Práctica 2: añadirle la tool buscar_docs, que usa rag/buscar.py.
 
 Probarlo:   uv run mcp dev servidor.py        (abre el MCP Inspector)
