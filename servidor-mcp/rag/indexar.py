@@ -1,8 +1,9 @@
 """Paso de preparación del RAG: trocea los .md por encabezados, calcula los embeddings y guarda indice.json.
 
 Uso (dentro de servidor-mcp/):
-    uv run rag/indexar.py --carpetas ../specs ../docs
-    uv run rag/indexar.py --carpetas ../specs --solo-bm25      (sin embeddings ni claves)
+    uv run rag/indexar.py                       (indexa manual/: el de Cierzo Labs y vuestras secciones)
+    uv run rag/indexar.py --solo-bm25           (sin embeddings ni claves)
+    uv run rag/indexar.py --carpetas manual ../wiki
 
 Se hace una vez, y otra cada vez que cambien los documentos. Cada pregunta solo lee indice.json.
 """
@@ -62,7 +63,7 @@ def embeber(textos: list[str], tipo: str) -> list[list[float]]:
         elif proveedor == "voyage":
             import voyageai
             r = voyageai.Client(api_key=os.getenv("VOYAGE_API_KEY")).embed(
-                lote, model="voyage-3-large", input_type="document" if tipo == "documento" else "query")
+                lote, model="voyage-4", input_type="document" if tipo == "documento" else "query")
             vectores += r.embeddings
         else:
             raise SystemExit(f"EMBEDDINGS={proveedor!r}: pon gemini o voyage en .env, o usa --solo-bm25")
@@ -71,7 +72,7 @@ def embeber(textos: list[str], tipo: str) -> list[list[float]]:
 
 def main():
     p = argparse.ArgumentParser(description="Crea indice.json a partir de los .md de las carpetas")
-    p.add_argument("--carpetas", nargs="+", default=["../specs", "../docs"])
+    p.add_argument("--carpetas", nargs="+", default=["manual"])
     p.add_argument("--solo-bm25", action="store_true", help="sin embeddings: solo búsqueda por palabras")
     a = p.parse_args()
 
